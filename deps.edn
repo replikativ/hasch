@@ -9,11 +9,9 @@
         ;; incognito.base, but it ships the transit namespace, and hasch is
         ;; compiled into datahike's `dthk` native image, where a reflective
         ;; call works only if it was registered at build time.
-        ;; 0.3.73 still reaches the compiler through fress, so it is excluded
-        ;; here; the exclusion is a no-op once incognito no longer declares
-        ;; fress at run time.
-        org.replikativ/incognito    {:mvn/version "0.3.73"
-                                     :exclusions [org.clojure/clojurescript]}}
+        ;; 0.3.75 declares only JVM dependencies (incognito#25): its
+        ;; ClojureScript libraries moved to its :cljs alias.
+        org.replikativ/incognito    {:mvn/version "0.3.75"}}
  :aliases {:cljs {:extra-deps {org.clojure/clojurescript {:mvn/version "1.11.132"}
                                thheller/shadow-cljs      {:mvn/version "2.28.21"}
                                binaryage/devtools        {:mvn/version "1.0.6"}}
