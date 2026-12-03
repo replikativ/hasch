@@ -176,6 +176,7 @@ clj -T:build deploy
 
 ## Changes
 
+- Unreleased: `org.clojure/clojurescript` is no longer a runtime dependency (it is also excluded from incognito, which reaches it through fress), so JVM consumers no longer get the ClojureScript compiler and Closure (~25 MB) on their classpath. ClojureScript consumers provide the compiler themselves, as shadow-cljs projects and any project declaring `org.clojure/clojurescript` already do. incognito 0.3.73.
 - 0.3.97 Add `hasch.fast` module with binary streaming digest (~6-14x speedup). Add `HashRef` for merkle-style structural hashing. Add incognito support to `hasch.fast`.
 - 0.3.5 Support BigInteger and BigDecimal hashing (same as for limited precision types).
 - 0.3.4 Expose high-level base64 hashes with full precision.
